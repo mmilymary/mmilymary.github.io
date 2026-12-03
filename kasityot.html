@@ -72,7 +72,7 @@
 
 
   /* uniikit */
-  .cards.uniikit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cards.uniikit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards.uniikit .card img { aspect-ratio: 3 / 4; }
   .flipbox { position: relative; }
   .flipbox .back { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
@@ -84,7 +84,7 @@
   .flipbtn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
   .card .hint.muted { color: var(--muted); }
   .card .hint { display: block; margin-top: 6px; font-family: "VT323", monospace; font-size: 17px; color: var(--rose); letter-spacing: .04em; }
-  @media (max-width: 960px) { .cards.uniikit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .cards.uniikit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .prices { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
   .price { display: flex; align-items: baseline; gap: 14px; padding: 16px 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(42,20,25,.55); }
@@ -225,6 +225,10 @@
         <figure class="card reveal">
           <img src="img/kasityot/samettikukkaro_vihrea.webp" alt="Pieni tummanruskea samettipussukka, jossa vihreä käärmekuvioinen vuori, rusetti ja kantolenkki" loading="lazy" width="900" height="1200">
           <figcaption><b>Samettikukkaro <span class="cprice">19 €</span></b>sametti, vihreä käärmekuviollinen vuori, kantolenkki</figcaption>
+        </figure>
+        <figure class="card reveal">
+          <img src="img/kasityot/jacquard_meikkilaukku.webp" alt="Pieni punainen kukkakuvioinen jacquard-meikkilaukku, jossa musta vetoketju ja kantolenkki" loading="lazy" width="900" height="1200">
+          <figcaption><b>Jacquard-meikkilaukku <span class="cprice">29 €</span></b>punainen jacquard, musta vetoketju, n. 15 × 15 cm</figcaption>
         </figure>
       </div>
     </div>
