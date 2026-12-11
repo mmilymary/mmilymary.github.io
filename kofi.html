@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KoFi Skincare case</title>
-<meta name="description" content="Brändi- ja UX/UI-konsepti KoFi Skincarelle: yksi ilme verkkokaupasta, somesta ja rituaalikorteista myyntipöytään.">
+<meta name="description" content="Brändi-ilme ja Shopify-verkkokauppa KoFi Skincarelle: yksi ilme verkkokaupasta, somesta ja rituaalikorteista myyntipöytään.">
 <meta name="theme-color" content="#2e0f17">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="KoFi Skincare – brändi- ja UX/UI-projekti · Mila Palviainen">
@@ -91,6 +91,11 @@
     border: 1px solid rgba(201,163,166,.35); box-shadow: 0 30px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04); }
   .phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 30%; height: 7px; transform: translateX(-50%); border-radius: 99px; background: #000; box-shadow: inset 0 0 0 1px rgba(201,163,166,.15); }
   .phone::after { content: ""; position: absolute; right: -3px; top: 18%; width: 3px; height: 12%; border-radius: 0 3px 3px 0; background: #3a1d23; }
+  .phone video { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1920; object-fit: cover; object-position: top; border-radius: 0 0 27px 27px; background: var(--paper); }
+  .kortti-phone { max-width: 340px; margin: 0 auto; }
+  .intro-grid > * { min-width: 0; }
+  .phone video { max-width: 100%; }
+  .wide-shot figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
   .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1920; object-fit: cover; object-position: top; border-radius: 0 0 27px 27px; background: var(--paper); }
   .phone .soon, .desk .soon, .ph .soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 16px;
     background: repeating-linear-gradient(135deg, rgba(46,15,23,.05) 0 10px, transparent 10px 20px), var(--paper); color: #2e0f17; }
@@ -193,16 +198,16 @@
       <div class="intro-grid">
         <div>
       <p class="lead">Ihonhoitoa, jossa korealaiset fermentit kohtaavat suomalaisen kauran ja haavankaarnan. Lyötiin hynttyyt yhteen KoFi Skincaren kanssa, ja teen heille osan harjoittelustani. Yhteistyön aikana pyrin vahvistamaan pienen mänttäläisen brändin ilmettä sen omien akvarellietikettien pohjalta. Alustavat suunnitelmat on nyt tehty, ja yhtenäinen ilme kulkee kaikkialla: verkkokaupassa, somessa, rituaalikorteissa ja myyntipöydällä.</p>
-      <p class="note-concept"><span>// HUOM</span>Verkkokauppa on oma konseptini KoFin ilmeen ja myynnin kehittämiseksi. Sivusto ei ole vielä käytössä.</p>
+      <p class="note-concept"><span>// KÄYTÖSSÄ</span><i style="font-style:normal">Verkkokauppa avattiin 4.12.2026 osoitteessa <a href="https://kofiskincare.fi" target="_blank" rel="noopener">kofiskincare.fi</a>. Rakensin sen Shopifyhin ja siirsin kaupan KoFille.</i></p>
       <dl class="meta">
         <div><dt>rooli</dt><dd>Brändi-ilme, UI-suunnittelu &amp; toteutus, painotuotteet</dd></div>
         <div><dt>asiakas</dt><dd>KoFi Skincare, Mänttä (oikea yritys)</dd></div>
         <div><dt>laajuus</dt><dd>Ilme, verkkokauppa, kortit, some, myyntipöytä</dd></div>
-        <div><dt>työkalut</dt><dd>Figma, Canva, React, Tailwind, Supabase, Claude, Gemini</dd></div>
+        <div><dt>työkalut</dt><dd>Figma, Canva, Shopify (Liquid ja CSS), Claude</dd></div>
       </dl>
         </div>
-        <figure class="hero-phone"><div class="phone"><img src="v2_m_home.webp" alt="KoFin etusivu puhelimella: akvarellitausta, Herätä sisäinen intuitiosi -slogan, otsikko Intuitiivista ihonhoitoa ja Osta nyt -painike" loading="lazy"></div>
-          <figcaption>Etusivu: akvarelli liikkuu hitaasti tekstin takana.</figcaption></figure>
+        <figure class="hero-phone"><div class="phone"><video src="kofi_kauppa.mp4" poster="kofi_kauppa.webp" autoplay muted loop playsinline preload="metadata" aria-label="Selausvideo KoFin verkkokaupasta puhelimella: tuotteet, päivän kortti ja perustajan tarina"></video></div>
+          <figcaption>Verkkokauppa puhelimella, kofiskincare.fi.</figcaption></figure>
       </div>
     </div>
   </header>
@@ -312,7 +317,8 @@
       <h2 class="reveal">Kortti verkossa ja paketissa.</h2>
       <p class="reveal" style="max-width:760px">Verkkokaupassa asiakas kääntää yhden kolmesta kortista. Samat 13 korttia suunnittelin painettaviksi postikortin kokoon, niin kortti voi kulkea jokaisen tilauksen mukana. Kuvapuoli on beige ja siinä on kultainen linjapiirros, tekstipuoli on akvarellia. Vaihtoehdoksi tein tumman viininpunaisen kuvapuolen.</p>
       <figure class="screen reveal wide-shot">
-        <div class="window after tall"><div class="bar"><i></i><i></i><i></i><span>kofi skincare · päivän kortti</span><em>jälkeen</em></div><img src="v2_d_cards.webp" alt="Päivän kortti -osio beigellä pohjalla: otsikko Herätä sisäinen intuitiosi ja kolme kaarikorttia" width="1550" height="1125" loading="lazy"></div>
+        <div class="phone kortti-phone"><img src="kofi_kortti_kauppa.webp" alt="Päivän kortti -osio verkkokaupassa viininpunaisella pohjalla: otsikko Herätä sisäinen intuitiosi, kolme kaarikorttia ja Sekoita kortit -painike" width="1080" height="1920" loading="lazy"></div>
+        <figcaption>Päivän kortti verkkokaupassa. Käyttöön valittiin viininpunainen versio.</figcaption>
       </figure>
       <div class="gallery g4">
         <figure class="reveal"><img class="card" src="card5-09.webp" alt="Kortti V Kuu: beige kuvapuoli ja kultainen kuu kaaren sisällä" width="456" height="642" loading="lazy"><figcaption><b>V · Kuu</b>kuvapuoli</figcaption></figure>
@@ -414,6 +420,19 @@
   <section>
     <div class="wrap cols">
       <div class="reveal">
+        <p class="label">// JULKAISU</p>
+        <h2>Avajaiset verkossa.</h2>
+      </div>
+      <div class="reveal" style="max-width:640px">
+        <p>Kauppa avattiin perjantaina 4.12. klo 18 viiden päivän Instagram-laskurin jälkeen. Avajaisviikonloppuna toimitus oli ilmainen. Tein julkaisuun itse kauppanäkymät ja julkaisuvideon.</p>
+        <p>Avajaisviikonloppuna kaupassa kävi noin 40 vierailijaa. KoFilla oli silloin Instagramissa 167 seuraajaa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cols">
+      <div class="reveal">
         <p class="label">// MITÄ OPIN</p>
         <h2>Ilme löytyy usein tuotteesta itsestään.</h2>
       </div>
@@ -429,8 +448,8 @@
   <section class="end">
     <div class="wrap reveal">
       <p class="label">// TILANNE</p>
-      <h2>Konsepti, työn alla.</h2>
-      <p>Oma konseptini KoFin ilmeen ja verkkokaupan kehittämiseksi. Sivusto ei ole vielä käytössä.<br>Jaettu KoFi Skincaren luvalla.</p>
+      <h2>Käytössä.</h2>
+      <p>Verkkokauppa on auki osoitteessa <a href="https://kofiskincare.fi" target="_blank" rel="noopener">kofiskincare.fi</a>.<br>Jaettu KoFi Skincaren luvalla.</p>
       <div class="btns">
         <a class="btn primary" href="index.html#work">← takaisin kaikkiin töihin</a>
         <a class="btn" href="index.html#contact">hei, jutellaanko!</a>
