@@ -41,7 +41,11 @@
 
   /* ---------- intro ---------- */
   .intro { padding: clamp(60px, 10vw, 120px) 0 clamp(40px, 6vw, 70px);
-    background: radial-gradient(ellipse 70% 70% at 50% 0%, #4a1a26 0%, #2e0f17 45%, var(--bg) 100%); }
+    background: radial-gradient(circle at 8% 0%, #5a1f2d 0%, #3a1420 22%, #241016 55%, var(--bg) 100%);
+    position: relative; isolation: isolate; }
+  /* lukulamppu: valo vasemmasta yläkulmasta + hieno paperinrae */
+  .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .intro .kicker { font-family: "VT323", monospace; font-size: 22px; color: var(--dusty); letter-spacing: .08em; }
   .intro h1 { font-family: "Bodoni Moda", serif; font-weight: 500; font-variation-settings: "opsz" 11; font-optical-sizing: none; font-size: clamp(46px, 8vw, 104px); line-height: .95; letter-spacing: -.02em; margin: 12px 0 22px; }
   .intro h1 em { font-style: italic; }
