@@ -60,6 +60,15 @@
 
   .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: clamp(28px, 6vw, 80px); align-items: start; }
   .hero-phone { margin: 0; }
+  .hero-video { margin: 0; min-width: 0; }
+  .hero-video video { display: block; width: 100%; max-width: 360px; margin: 0 auto; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #1a0a0e; border: 1px solid var(--line); }
+  .hero-video figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
+  .intro-grid > * { min-width: 0; }
+  .versiot { margin: 0; display: grid; justify-items: center; }
+  .versiot img { display: block; width: 100%; max-width: 380px; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  .versiot figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
+  .versio-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+  @media (max-width: 900px) { .versio-grid { grid-template-columns: 1fr; } .hero-video { max-width: 320px; margin: 10px auto 0; } }
   .hero-phone .phone img { aspect-ratio: 1080 / 1920; }
   .hero-phone figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
   @media (max-width: 900px) { .intro-grid { grid-template-columns: 1fr; } .hero-phone { max-width: 320px; margin: 10px auto 0; } }
@@ -165,12 +174,12 @@
       <dl class="meta">
         <div><dt>rooli</dt><dd>UX-tutkimus, konsepti &amp; UI-suunnittelu</dd></div>
         <div><dt>asiakas</dt><dd>Diiva's Juurileipä, Mänttä (oikea yritys)</dd></div>
-        <div><dt>laajuus</dt><dd>Mobiilitilaus &amp; -varaus + henkilökunnan hallintanäkymä</dd></div>
-        <div><dt>työkalut</dt><dd>Figma</dd></div>
+        <div><dt>laajuus</dt><dd>Mobiilitilaus ja -varaus, henkilökunnan hallintanäkymä, Shopify-teema</dd></div>
+        <div><dt>työkalut</dt><dd>Figma, Shopify (Liquid), HTML/CSS</dd></div>
       </dl>
         </div>
-        <figure class="hero-phone"><div class="phone"><img src="img/diiva/home.webp" alt="Uudistettu Diiva&#x27;s Juurileivän etusivu puhelimella: kokinhattulogo punaisin huulin, &#x27;Kahvila | Ravintola | Leipomo&#x27;, lyhyt iskulause ja iso punainen &#x27;Tilaa leipää noudettavaksi&#x27; -painike"></div>
-          <figcaption>Uusi etusivu – yksi selkeä päätoiminto.</figcaption></figure>
+        <figure class="hero-video"><video src="img/diiva/diiva_esittely.mp4" poster="img/diiva/diiva_esittely.webp" autoplay muted loop playsinline preload="metadata" aria-label="Esittelyvideo Diivan toisesta versiosta: tumma etusivu, Tervetuloa Diivalle, Joka aamu omassa leipomossa ja pöytävaraus puhelimella"></video>
+          <figcaption>Toinen versio: tumma ilme Shopifyssa.</figcaption></figure>
       </div>
     </div>
   </header>
@@ -302,6 +311,19 @@
   </section>
 
   <section>
+    <div class="wrap versio-grid">
+      <div class="reveal">
+        <p class="label">// TOINEN VERSIO</p>
+        <h2>Sama tunnelma, kevyempi toteutus.</h2>
+        <p>Ensimmäinen versio oli oma tilaussovellus. Se olisi tarvinnut oman palvelimen, tietokannan ja jatkuvaa ylläpitoa. Shopify on helpompi ottaa käyttöön, ja kahvila voi päivittää sitä itse.</p>
+        <p>Toisessa versiossa rakensin saman tunnelman Shopify-teemaksi. Leivät tilataan kaupan kassan kautta noutona. Pöytävaraus ja tarjouspyynnöt hoituvat lomakkeilla.</p>
+        <p>Värit poimin kahvilan omasta tiskistä: tumma pohja, puu, lasinvihreä ja messinki. Punaista käytin vain napeissa ja logossa, samassa sävyssä kuin logon huulet.</p>
+      </div>
+      <figure class="versiot reveal"><img src="img/diiva/versiot.webp" alt="Diivan etusivu puhelimella jaettuna kahtia: vasemmalla ensimmäinen vaalea versio, oikealla toinen tumma versio, jossa taustalla kuva kahvilan tiskistä ja punainen Varaa pöytä -leima" width="1080" height="1920" loading="lazy"><figcaption>Ensimmäinen versio vasemmalla, toinen oikealla.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap cols">
       <div class="reveal">
         <p class="label">// MITÄ OPIN</p>
@@ -311,6 +333,7 @@
         <li>Palvelulla on useampi kuin yksi käyttäjä. Jokainen asiakasominaisuus tarvitsi vastinparin henkilökunnalle.</li>
         <li>Vähemmän tekstiä tekee brändistä vahvemman. Tekstin karsiminen oli vaikeampaa kuin lisääminen, mutta se kannatti.</li>
         <li>Oikealle yritykselle suunnitteleminen tarkoittaa oikeita rajoitteita: aukioloajat, leivontakapasiteetti, pieni tiimi.</li>
+        <li>Paras ratkaisu ei aina ole oma koodi. Alusta, jota asiakas osaa itse päivittää, voi olla parempi.</li>
       </ul>
     </div>
   </section>
@@ -319,7 +342,7 @@
     <div class="wrap reveal">
       <p class="label">// TILANNE</p>
       <h2>Konsepti, työn alla.</h2>
-      <p>Oma konseptini siitä, miten Diivan sivustosta saisi vielä enemmän brändin näköisen. Sivusto ei ole käytössä.<br>Jaettu Diiva's Juurileivän luvalla.</p>
+      <p>Ensimmäinen versio omana sovelluksena, toinen Shopify-teemana. Sivusto ei ole vielä käytössä.<br>Jaettu Diiva's Juurileivän luvalla.</p>
       <div class="btns">
         <a class="btn primary" href="index.html#work">← takaisin kaikkiin töihin</a>
         <a class="btn" href="index.html#contact">hei, jutellaanko!</a>
