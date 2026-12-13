@@ -612,7 +612,7 @@ body{background:radial-gradient(1100px 520px at 50% -120px,#3b1621 0%,rgba(59,22
    </div></div>
   <div class="task" data-t="c2"><div class="n lbl">Tehtävä 2<b></b></div>
    <h3>Vastaa pettyneelle asiakkaalle</h3>
-   <p class="h">Asiakkaan tilaus on myöhässä, ja hän kysyy siitä ärtyneenä. Kirjoita lyhyt vastaus valitsemallasi äänensävyllä.</p>
+   <p class="h">Valitse tilanne, joka sopii sinulle paremmin. Tuote: asiakkaan tilaus on myöhässä, ja hän kysyy siitä ärtyneenä. Palvelu: asiakkaalle luvatut kuvat tai sivut eivät ole vielä tulleet, vaikka ne piti saada tällä viikolla. Kirjoita lyhyt vastaus valitsemallasi äänensävyllä.</p>
    <textarea data-k="d2" aria-label="Tehtävä 2"></textarea></div>
  </section>
 
@@ -939,7 +939,7 @@ const fillPrint=(c,type,x,y,w,h,sc)=>{const k=S.pal.length;const cols=type==='ma
 const SKY=[[.08,.1,7],[.22,.05,3],[.36,.14,4],[.62,.07,6],[.8,.12,3],[.92,.06,5],[.05,.42,4],[.94,.38,6],[.12,.7,3],[.9,.66,4],[.06,.9,6],[.3,.94,3],[.7,.92,5],[.86,.88,3],[.5,.04,3],[.16,.26,3],[.84,.24,3]];
 const mock=(c,type,x,y,w,h,sc=1)=>{const f=(z,wt='400',it='')=>`${it}${wt} ${Math.round(z*sc)}px "Cormorant Garamond",Georgia,serif`,mono=z=>`${Math.round(z*sc)}px "Courier Prime",monospace`;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
  if(type==='post'){const bg=palAt(0),ac0=palAt(2),st='ei',mot=S.mot||'kuu',cx=x+w/2;c.fillStyle=bg;c.fillRect(x,y,w,h);const [tc]=bestText(bg);
-  const vis=pref=>{const order=[...pref,...S.pal];const ok=order.find(col=>col&&col!==bg&&cr(bg,col)>=3);return ok||tc};const tuki=vis([palAt(1),palAt(2)]),ac=cr(bg,ac0)>=3?ac0:vis([palAt(2),palAt(1)]);
+  const vis=pref=>{const order=[...pref,...S.pal];const ok=order.find(col=>col&&col!==bg&&cr(bg,col)>=3);return ok||tc};const tuki=palAt(1)!==bg?palAt(1):vis([palAt(1),palAt(2)]),ac=ac0!==bg?ac0:vis([palAt(2),palAt(1)]),acLow=cr(bg,ac)<1.6;
   if(st==='viuhkat')fillPat(c,x,y,w,h,tuki,.4,sc);
   if(st==='tahdet')SKY.forEach(([fx,fy,q],i)=>{spk(c,x+fx*w,y+fy*h,q*2.2*sc);c.fillStyle=i%5===0?ac:tuki;c.globalAlpha=.85;c.fill();c.globalAlpha=1});
   if(st==='kaari'){c.strokeStyle=tuki;c.lineWidth=1.6*sc;[0,9*sc].forEach(o=>{const x0=x+w*.1+o,x1=x+w*.9-o,yb=y+h*.93-o,rad=(x1-x0)/2,yt=y+h*.07+o+rad;c.beginPath();c.moveTo(x0,yb);c.lineTo(x0,yt);c.arc((x0+x1)/2,yt,rad,Math.PI,2*Math.PI);c.lineTo(x1,yb);c.closePath();c.stroke()})}
@@ -955,7 +955,7 @@ const mock=(c,type,x,y,w,h,sc=1)=>{const f=(z,wt='400',it='')=>`${it}${wt} ${Mat
    lines.forEach((l,i)=>{const yy=top+pad+lh*(i+1)-lh*.22;c.fillText(l,cx,yy);if(T.f==='koriste'&&wt>400){c.strokeStyle=tc;c.lineWidth=(wt-400)/100*.45*sc;c.lineJoin='round';c.strokeText(l,cx,yy)}});
    c.font=f(17,'400','italic ');c.fillText('Uusimmat työt nyt esillä',cx,top+pad+lines.length*lh+gap+sub*.75)}
   else{const ty=st==='kaari'?.66:.62;c.fillStyle=tc;c.font=f(34,'500');c.fillText('Uutta pajalta',cx,y+h*ty);c.font=f(18,'400','italic ');c.fillText('Lue lisää profiilista',cx,y+h*(ty+.07))}
-  const [at]=bestText(ac);const by0=st==='kaari'?.8:.78,by=c._bot?((c._bot-y)/h+.05):by0;c._bot=0;rrP(c,cx-62*sc,y+h*by,124*sc,36*sc,18*sc);c.fillStyle=ac;c.fill();c.fillStyle=at;c.font=f(17,'600');try{c.letterSpacing=Math.round(2*sc)+'px'}catch(e){}c.fillText('Tutustu',cx,y+h*by+24*sc);try{c.letterSpacing='0px'}catch(e){}}
+  const [at]=bestText(ac);const by0=st==='kaari'?.8:.78,by=c._bot?((c._bot-y)/h+.05):by0;c._bot=0;rrP(c,cx-62*sc,y+h*by,124*sc,36*sc,18*sc);c.fillStyle=ac;c.fill();if(acLow){c.strokeStyle=tc;c.lineWidth=1.2*sc;c.stroke()}c.fillStyle=at;c.font=f(17,'600');try{c.letterSpacing=Math.round(2*sc)+'px'}catch(e){}c.fillText('Tutustu',cx,y+h*by+24*sc);try{c.letterSpacing='0px'}catch(e){}}
  if(type==='card'){const bg=bgSoft();c.fillStyle=bg;c.fillRect(x,y,w,h);c.fillStyle=palAt(0);c.fillRect(x+w*.7,y,w*.3,h);fillPat(c,x+w*.7,y,w*.3,h,palAt(1),.55,sc);
   const [tc]=bestText(bg);c.textAlign='left';c.fillStyle=tc;c.font=f(30,'500');c.fillText('Oma Nimi',x+w*.08,y+h*.44);c.font=f(16,'400','italic ');c.fillText('Yritys ja ammatti',x+w*.08,y+h*.57);
   c.fillStyle=palAt(2);c.fillRect(x+w*.08,y+h*.67,w*.16,3*sc)}
@@ -1085,9 +1085,9 @@ const B={
    c.fillStyle=col;c.fillRect(x,yy,cw,hh);c.strokeStyle=P.line2;c.lineWidth=1;c.strokeRect(x,yy,cw,hh);txt(c,F.lbl,P.mut,ROLES[i].toUpperCase(),x,y+356,'left',2);txt(c,`20px ${CP}`,P.ink,col.toUpperCase(),x,y+384)})}}},
  map:(n,lab)=>{const sz=540;return{h:76+sz+60,draw:(c,y)=>{secHead(c,y,n,lab);const x0=M,y0=y+90;c.fillStyle=P.soft;c.fillRect(x0,y0,sz,sz);c.fillStyle=P.rule;c.fillRect(x0+sz/2,y0,1,sz);c.fillRect(x0,y0+sz/2,sz,1);
    txt(c,`italic 20px ${CG}`,P.mut,'rohkea',x0+sz/2+8,y0+26);txt(c,`italic 20px ${CG}`,P.mut,'hillitty',x0+sz/2+8,y0+sz-12);txt(c,`italic 20px ${CG}`,P.mut,'minimalistinen',x0+8,y0+sz/2-10);txt(c,`italic 20px ${CG}`,P.mut,'koristeellinen',x0+sz-8,y0+sz/2-10,'right');
-   const placed=[];DOTS.forEach(k=>{const [px,py]=S.pos[k];const x=x0+px/100*sz,yy=y0+py/100*sz;if(k==='me')starAt(c,x,yy,.3);else{c.beginPath();c.arc(x,yy,8,0,7);c.fillStyle=P.rose;c.fill()}
+   X.font=`italic 20px ${CG}`;const aw=t=>X.measureText(t).width;const placed=[[x0+sz/2+8,y0+6,x0+sz/2+8+aw('rohkea'),y0+32],[x0+sz/2+8,y0+sz-32,x0+sz/2+8+aw('hillitty'),y0+sz-6],[x0+8,y0+sz/2-30,x0+8+aw('minimalistinen'),y0+sz/2-4],[x0+sz-8-aw('koristeellinen'),y0+sz/2-30,x0+sz-8,y0+sz/2-4]];DOTS.forEach(k=>{const [px,py]=S.pos[k];const x=x0+px/100*sz,yy=y0+py/100*sz;if(k==='me')starAt(c,x,yy,.3);else{c.beginPath();c.arc(x,yy,8,0,7);c.fillStyle=P.rose;c.fill()}
     const fnt=k==='me'?`600 24px ${CG}`:`24px ${CG}`;X.font=fnt;const tw=X.measureText(label(k)).width;
-    const opts=[[x+16,yy+8,'left'],[x-16,yy+8,'right'],[x-tw/2,yy+38,'left'],[x-tw/2,yy-18,'left']];
+    const opts=[[x+16,yy+8,'left'],[x-16,yy+8,'right'],[x-tw/2,yy+38,'left'],[x-tw/2,yy-18,'left'],[x+16,yy+38,'left'],[x-16,yy+38,'right'],[x+16,yy-18,'left'],[x-16,yy-18,'right']];
     const box=([lx,ly,al])=>{const l=al==='right'?lx-tw:lx;return [l,ly-20,l+tw,ly+6]};
     const fits=o=>{const [l,t,r,bt]=box(o);return l>=x0+4&&r<=x0+sz-4&&t>=y0&&bt<=y0+sz&&!placed.some(([a,b2,c2,d2])=>l<c2+6&&r>a-6&&t<d2+4&&bt>b2-4)};
     const ch=opts.find(fits)||opts[px>62?1:0];placed.push(box(ch));txt(c,fnt,P.ink,label(k),ch[0],ch[1],ch[2])});
