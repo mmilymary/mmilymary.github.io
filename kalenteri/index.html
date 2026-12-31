@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kalenteri</title>
+<script>
+// Aloitusnäytön kuvake avaa osoitteen ?avaa, joka vie suoraan kalenteriin.
+const KALENTERI = "https://claude.ai/artifact/H3r8TPBeThANgV4PSHHtJy";
+if (new URLSearchParams(location.search).has("avaa")) location.replace(KALENTERI);
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="kuvake-192.png">
+<link rel="apple-touch-icon" href="kuvake-180.png">
+<meta name="theme-color" content="#2b0815">
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:24px;padding:24px;box-sizing:border-box;background:#2b0815;color:#fff;font:17px/1.5 Montserrat,system-ui,sans-serif;text-align:center}
+img{width:168px;height:168px;border-radius:44px}
+p{margin:0;max-width:30ch}
+a{padding:13px 28px;border-radius:99px;background:#d3dd68;color:#2b0815;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<img src="kuvake-512.png" alt="">
+<p>Lisää tämä sivu aloitusnäytölle Chromen valikosta, niin kuvake avaa kalenterin.</p>
+<a href="https://claude.ai/artifact/H3r8TPBeThANgV4PSHHtJy">Avaa kalenteri</a>
+</body>
+</html>
