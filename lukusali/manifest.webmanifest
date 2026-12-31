@@ -4,7 +4,7 @@
   "description": "Milan työpöytä: apurit ja työkalut yhdessä hyllyssä.",
   "lang": "fi",
   "start_url": "./",
-  "scope": "/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0B1712",
   "theme_color": "#0B1712",

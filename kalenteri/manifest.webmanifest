@@ -3,9 +3,9 @@
  "short_name": "Kalenteri",
  "lang": "fi",
  "id": "./",
- "start_url": "./?avaa",
+ "start_url": "./",
  "scope": "./",
- "display": "browser",
+ "display": "standalone",
  "background_color": "#2b0815",
  "theme_color": "#2b0815",
  "icons": [
@@ -33,5 +33,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "description": "Oma kalenteri: päivä, viikko, vuosi, tavoitteet ja tasapaino."
 }
