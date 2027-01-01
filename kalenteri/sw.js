@@ -1,6 +1,6 @@
 // Mun kalenteri: välimuisti, jotta sovellus aukeaa myös ilman verkkoa.
 // Kun muutat sivua, nosta versionumeroa.
-const VERSIO = 'kalenteri-v6';
+const VERSIO = 'kalenteri-v7';
 const TIEDOSTOT = ["./", "manifest.webmanifest", "sydan-192.png", "sydan-512.png", "kortti.webp", "tasku.webp", "paperi.webp", "pohja.webp", "sinetit.webp", "montserrat-400.woff2", "montserrat-600.woff2", "montserrat-800.woff2"];
 
 self.addEventListener('install', (e) => {
