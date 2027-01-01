@@ -1,7 +1,7 @@
 // Mun kalenteri: välimuisti, jotta sovellus aukeaa myös ilman verkkoa.
 // Kun muutat sivua, nosta versionumeroa.
-const VERSIO = 'kalenteri-v8';
-const TIEDOSTOT = ["./", "manifest.webmanifest", "sydan-192.png", "sydan-512.png", "kortti.webp", "tasku.webp", "paperi.webp", "pohja.webp", "sinetit.webp", "montserrat-400.woff2", "montserrat-600.woff2", "montserrat-800.woff2"];
+const VERSIO = 'kalenteri-v9';
+const TIEDOSTOT = ["./", "manifest.webmanifest", "sydantahti-192.png", "sydantahti-512.png", "kortti.webp", "tasku.webp", "paperi.webp", "pohja.webp", "sinetit.webp", "montserrat-400.woff2", "montserrat-600.woff2", "montserrat-800.woff2"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSIO).then((c) => c.addAll(TIEDOSTOT)).then(() => self.skipWaiting()));
