@@ -10,25 +10,25 @@
  "theme_color": "#222222",
  "icons": [
   {
-   "src": "kuvake-192.png",
+   "src": "sydan-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "kuvake-192.png",
+   "src": "sydan-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "kuvake-512.png",
+   "src": "sydan-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "kuvake-512.png",
+   "src": "sydan-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
